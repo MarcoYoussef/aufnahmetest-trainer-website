@@ -730,6 +730,7 @@ const KEY='aufnahmetest-trainer-v2';
 /* ---- Rechtschreib-Paket (rs-plus.js) anhängen; IDs aus dem Fragetext, damit der Fortschritt bei neuen Fragen erhalten bleibt ---- */
 if(typeof RS_PLUS!=='undefined'){const hid=t=>{let h=5381;for(const ch of t)h=((h*33)^ch.codePointAt(0))>>>0;return 'rp'+h.toString(36);};const seen=new Set(BANKRAW.map(o=>o.id));for(const q of RS_PLUS){let id=hid(q.q+'|'+(q.c||(q.ans||[]).join('/')));while(seen.has(id))id+='x';seen.add(id);BANKRAW.push(Object.assign({id},q));}}
 if(typeof DK_PLUS!=='undefined')for(const d of DK_PLUS)DIKTAT.push(d);
+if(typeof GR_PLUS!=='undefined'){const hid=t=>{let h=5381;for(const ch of t)h=((h*33)^ch.codePointAt(0))>>>0;return 'gp'+h.toString(36);};const seen=new Set(BANKRAW.map(o=>o.id));for(const q of GR_PLUS){let id=hid(q.q+'|'+q.c);while(seen.has(id))id+='x';seen.add(id);BANKRAW.push(Object.assign({id},q));}}
 /* ---- Fragenbank aufbereiten (BANKRAW kommt aus build.py) ---- */
 const BANKBY={}; const QBYID={}; const PASS=[];
 (function(){
