@@ -552,8 +552,8 @@ function dkView(){
    ${DK.res?`<div class="fb ${DK.res.ok?'ok':'bad'}"><b>${DK.res.ok?'Fehlerfrei!':'Nicht ganz.'}</b><div class="dkcmp">${DK.res.html}</div><p class="sub"><b>Richtig:</b> ${H(s[0])}</p><p class="sub">${H(s[1])}</p></div><button class="btn" data-a="dknext">Nächster Satz</button>`:`<button class="btn dark" data-a="dkcheck">Prüfen</button>`}</div>`;
 }
 function dkCompare(a,b){
-  const wa=a.trim().split(/\s+/),wb=b.trim().split(/\s+/);let ok=wa.length===wb.length;
-  const html=wb.map((w,i)=>{const g=wa[i]||'';const same=g===w;if(!same)ok=false;return same?`<span class="w ok">${H(w)}</span>`:`<span class="w bad" title="${H(g)}">${H(g||'∅')} → ${H(w)}</span>`;}).join(' ');
+  const qn=x=>x.normalize('NFC').replace(/[„“”"«»]/g,'"').replace(/[‚‘’`]/g,"'");const wa=qn(a).trim().split(/\s+/),wb=b.trim().split(/\s+/);let ok=wa.length===wb.length;
+  const html=wb.map((w,i)=>{const g=wa[i]||'';const same=g===qn(w);if(!same)ok=false;return same?`<span class="w ok">${H(w)}</span>`:`<span class="w bad" title="${H(g)}">${H(g||'∅')} → ${H(w)}</span>`;}).join(' ');
   return {ok,html};
 }
 function sportView(){
@@ -887,7 +887,7 @@ function feedback(it){
 function hashS(s){let h=0;s=String(s);for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return (h>>>0).toString(36);}
 function sentHtml(t){return `<p class="ptx2">${splitSent(t).map((x,i)=>`<span class="sp" data-s="${i}">${H(x)}</span>`).join('')}</p>`;}
 function parseN(s){s=String(s).trim().replace(/\s/g,'').replace(/−/g,'-').replace(/€|%|cm|km|kg|m$/g,'');if(/^-?\d+\/\d+$/.test(s)){const [a,b]=s.split('/').map(Number);return b?a/b:NaN;}s=s.replace(/\.(?=\d{3}(\D|$))/g,'').replace(',','.');return /^[-+]?(\d+\.?\d*|\.\d+)$/.test(s)?parseFloat(s):NaN;}
-const nrm=s=>String(s).trim().normalize('NFC').replace(/\s+/g,' ');
+const nrm=s=>String(s).trim().normalize('NFC').replace(/\s+/g,' ').replace(/[„“”"«»]/g,'"').replace(/[‚‘’`]/g,"'");
 function isOk(q,g){
   if(q.t==='mc')return g===q.ci;
   if(q.t==='num'){const v=parseN(g);return Number.isFinite(v)&&Math.abs(v-q.ans)<=1e-6*Math.max(1,Math.abs(q.ans));}
